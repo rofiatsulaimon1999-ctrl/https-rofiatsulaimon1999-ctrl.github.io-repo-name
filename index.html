@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>For Toks 🌸</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: linear-gradient(
+        120deg,
+        #fde2e4,
+        #fadadd,
+        #e0e7ff,
+        #fef6e4
+      );
+      background-size: 300% 300%;
+      animation: gradientMove 22s ease infinite;
+      color: #2a2a2a;
+      min-height: 100vh;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .page {
+      display: none;
+      min-height: 100vh;
+      padding: 24px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .page.active {
+      display: flex;
+    }
+
+    .box {
+      background: rgba(255,255,255,0.95);
+      padding: 32px;
+      border-radius: 22px;
+      max-width: 720px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 18px 36px rgba(0,0,0,0.15);
+    }
+
+    h1, h2 {
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+
+    p {
+      margin-bottom: 14px;
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+
+    .emoji {
+      font-size: 1.7rem;
+      margin-bottom: 10px;
+    }
+
+    button {
+      margin-top: 16px;
+      padding: 14px 28px;
+      border-radius: 28px;
+      border: none;
+      background: linear-gradient(135deg, #a5b4fc, #c7d2fe);
+      color: #1f1f1f;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .btns {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      position: relative;
+      height: 90px;
+    }
+
+    .no {
+      background: linear-gradient(135deg, #fecaca, #fda4af);
+      position: relative;
+      transition: transform 0.25s ease;
+      pointer-events: none;   /* makes clicking impossible */
+      user-select: none;
+      touch-action: none;
+    }
+
+    .music {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      background: rgba(255,255,255,0.9);
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      z-index: 10;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- Music toggle -->
+<div class="music" onclick="toggleMusic()">🎼 Music: Off</div>
+<audio id="bgMusic" loop>
+  <!-- very slow, calm instrumental -->
+  <source src="https://cdn.pixabay.com/audio/2023/03/30/audio_f1fcb2fdd4.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="page active">
+  <div class="box">
+    <div class="emoji">👋🏽🌸</div>
+    <h1>Hello Toks</h1>
+    <p>This is something I made gently, with intention.</p>
+    <button onclick="nextPage()">Begin →</button>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+  <div class="box">
+    <div class="emoji">🌱</div>
+    <h2>Appreciation</h2>
+    <p>Your consistency, patience, and presence matter.</p>
+    <button onclick="nextPage()">Next →</button>
+  </div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page">
+  <div class="box">
+    <div class="emoji">✨</div>
+    <h2>The Impact</h2>
+    <p>You’ve made things feel steadier and calmer.</p>
+    <button onclick="nextPage()">Continue →</button>
+  </div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page">
+  <div class="box">
+    <div class="emoji">🙏🏽</div>
+    <h2>Gratitude</h2>
+    <p>I see you — and I don’t take that lightly.</p>
+    <button onclick="nextPage()">One last thing →</button>
+  </div>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page">
+  <div class="box">
+    <div class="emoji">💐</div>
+    <h2>So here it is…</h2>
+    <p style="font-size:1.15rem;">Toks, will you be my Valentine? 💛</p>
+    <div class="btns">
+      <button onclick="yes()">Yes 🤍</button>
+      <button class="no" id="noBtn">No 😅</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 6 -->
+<div class="page">
+  <div class="box">
+    <div class="emoji">🤍🌸</div>
+    <h2>Thank you, Toks</h2>
+    <p>That answer means a lot to me.</p>
+
+    <div class="btns">
+      <button onclick="openWhatsApp()">Send message 💬</button>
+      <button onclick="restart()">Restart 🔁</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const pages = document.querySelectorAll('.page');
+  const music = document.getElementById('bgMusic');
+  const noBtn = document.getElementById('noBtn');
+  let current = 0;
+  let musicStarted = false;
+
+  function nextPage() {
+    if (current < pages.length - 1) {
+      pages[current].classList.remove('active');
+      current++;
+      pages[current].classList.add('active');
+
+      if (!musicStarted) {
+        music.volume = 0.35;
+        music.play().catch(() => {});
+        musicStarted = true;
+        document.querySelector('.music').textContent = '🎼 Music: On';
+      }
+    }
+  }
+
+  function yes() {
+    nextPage();
+  }
+
+  /* PROXIMITY-BASED EVADE (PC + MOBILE) */
+  function evade(x, y) {
+    const rect = noBtn.getBoundingClientRect();
+    const bx = rect.left + rect.width / 2;
+    const by = rect.top + rect.height / 2;
+
+    const dx = x - bx;
+    const dy = y - by;
+    const distance = Math.sqrt(dx*dx + dy*dy);
+
+    const danger = 120;
+    if (distance < danger) {
+      const angle = Math.atan2(dy, dx);
+      const moveX = -Math.cos(angle) * 120;
+      const moveY = -Math.sin(angle) * 80;
+      noBtn.style.transform = `translate(${moveX}px, ${moveY}px)`;
+    }
+  }
+
+  document.addEventListener('mousemove', e => {
+    evade(e.clientX, e.clientY);
+  });
+
+  document.addEventListener('touchstart', e => {
+    const t = e.touches[0];
+    evade(t.clientX, t.clientY);
+  });
+
+  document.addEventListener('touchmove', e => {
+    const t = e.touches[0];
+    evade(t.clientX, t.clientY);
+  });
+
+  function toggleMusic() {
+    if (music.paused) {
+      music.play().catch(() => {});
+      document.querySelector('.music').textContent = '🎼 Music: On';
+    } else {
+      music.pause();
+      document.querySelector('.music').textContent = '🎼 Music: Off';
+    }
+  }
+
+  function openWhatsApp() {
+    const phone = "2349083301780"; // 🔴 CHANGE THIS
+    const msg = encodeURIComponent("I said yes 💛");
+    window.open(`https://wa.me/${phone}?text=${msg}`, '_blank');
+  }
+
+  function restart() {
+    pages[current].classList.remove('active');
+    current = 0;
+    pages[current].classList.add('active');
+  }
+</script>
+
+</body>
+</html>
